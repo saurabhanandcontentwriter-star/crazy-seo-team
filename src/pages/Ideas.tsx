@@ -158,6 +158,18 @@ const filtered=useMemo(()=>{
 .anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90 .border-b{border-color:#cbd5e1!important}
 
 
+/* FINAL visibility override for the ANVYA preview card */
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90{background:#ffffff!important;opacity:1!important;filter:none!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 *{opacity:1!important;filter:none!important;text-shadow:none!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 p,
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 span{color:#172033!important;-webkit-text-fill-color:#172033!important;background-image:none!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 .anvya-activity{background:#eef4ff!important;border:1px solid #cbd5e1!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 .anvya-activity p:first-child{color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important;font-weight:900!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 .anvya-activity p:last-child{color:#172033!important;-webkit-text-fill-color:#172033!important;font-weight:800!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 .border-b p{color:#172033!important;-webkit-text-fill-color:#172033!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 .border-b p:last-child{color:#475569!important;-webkit-text-fill-color:#475569!important}
+
+
 `}</style>
 <div className="relative overflow-hidden border-b border-white/10 bg-[#11151d]">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
