@@ -211,15 +211,6 @@ const ServicesSection = () => {
         </div>
       </section>
 
-      <ContactFormDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        title="Submit your service enquiry"
-        description="Your selected services will be added to one CRM enquiry. No pricing or payment is required."
-        source="services_add_to_cart"
-        defaultService={selectedServices.join(", ")}
-        onSuccess={(id) => { setSelectedServices([]); navigate(`/track-enquiry/${id}`); }}
-      />
     </>
   );
 };
