@@ -147,6 +147,17 @@ const filtered=useMemo(()=>{
 .anvya-rosewood-elite a:not([class*="bg-"]){text-decoration-color:rgba(37,99,235,.35)}
 @media(prefers-reduced-motion:reduce){.anvya-rosewood-elite *,.anvya-rosewood-elite *::before,.anvya-rosewood-elite *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
+/* ANVYA screenshot contrast repair: brand header and right-side feature preview */
+.anvya-rosewood-elite .container > .flex > a .text-xl{color:#fff!important}
+.anvya-rosewood-elite .container > .flex > a .text-\[10px\]{color:#dbeafe!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90{background:#fff!important;border-color:#cbd5e1!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90 p{color:#334155!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90 .anvya-activity{background:#f1f5f9!important;border:1px solid #cbd5e1!important;opacity:1!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90 .anvya-activity p:first-child{color:#1d4ed8!important;font-weight:900!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90 .anvya-activity p:last-child{color:#1e293b!important;font-weight:800!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\[\#0b101b\]\/90 .border-b{border-color:#cbd5e1!important}
+
+
 `}</style>
 <div className="relative overflow-hidden border-b border-white/10 bg-[#11151d]">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
