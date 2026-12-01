@@ -170,6 +170,13 @@ const filtered=useMemo(()=>{
 .anvya-rosewood-elite .anvya-rosewood-hero-panel .bg-\\[\\#0b101b\\]\\/90 .border-b p:last-child{color:#475569!important;-webkit-text-fill-color:#475569!important}
 
 
+/* Header logo contrast: dark wordmark on the light page */
+.anvya-rosewood-elite .container.relative.z-10 > .flex.items-center.justify-between > a.group .text-xl{color:#172033!important;-webkit-text-fill-color:#172033!important;text-shadow:none!important}
+.anvya-rosewood-elite .container.relative.z-10 > .flex.items-center.justify-between > a.group .text-\\[10px\\]{color:#475569!important;-webkit-text-fill-color:#475569!important}
+.anvya-rosewood-elite .container.relative.z-10 > .flex.items-center.justify-between > a.group > div:first-child{background:#2563eb!important;border-color:#1d4ed8!important;box-shadow:0 8px 20px rgba(37,99,235,.18)!important}
+.anvya-rosewood-elite .container.relative.z-10 > .flex.items-center.justify-between > a.group > div:first-child span{background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+
+
 `}</style>
 <div className="relative overflow-hidden border-b border-white/10 bg-[#11151d]">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
