@@ -124,7 +124,31 @@ const filtered=useMemo(()=>{
 .anvya-diya{display:inline-block;animation:anvyaDiyaFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,177,72,.4))}
 .anvya-diwali-sparkle{display:inline-block;animation:anvyaSparkle 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.anvya-diwali-gold,.anvya-diya,.anvya-diwali-sparkle{animation:none!important}}
-`}</style>
+`}
+/* ANVYA Premium Clarity — accessible light theme */
+.anvya-rosewood-elite{color-scheme:light!important;background:#f8fafc!important;color:#111827!important}
+.anvya-rosewood-elite .bg-gradient-to-r,.anvya-rosewood-elite .bg-gradient-to-br{--tw-gradient-from:#2563eb var(--tw-gradient-from-position)!important;--tw-gradient-via:#4f46e5 var(--tw-gradient-via-position)!important;--tw-gradient-to:#7c3aed var(--tw-gradient-to-position)!important}
+.anvya-rosewood-elite [class*="text-cyan-"],.anvya-rosewood-elite [class*="text-blue-"],.anvya-rosewood-elite [class*="text-fuchsia-"],.anvya-rosewood-elite [class*="text-violet-"],.anvya-rosewood-elite [class*="text-emerald-"]{color:#1d4ed8!important}
+.anvya-rosewood-elite [class*="text-white"],.anvya-rosewood-elite [class*="text-slate-100"],.anvya-rosewood-elite [class*="text-slate-200"],.anvya-rosewood-elite [class*="text-slate-300"],.anvya-rosewood-elite [class*="text-slate-400"],.anvya-rosewood-elite [class*="text-slate-500"],.anvya-rosewood-elite [class*="text-muted-foreground"]{color:#475569!important}
+.anvya-rosewood-elite h1,.anvya-rosewood-elite h2,.anvya-rosewood-elite h3,.anvya-rosewood-elite h4,.anvya-rosewood-elite [class*="font-black"],.anvya-rosewood-elite [class*="font-bold"]{color:#111827}
+.anvya-rosewood-elite [class*="bg-[#080808]"],.anvya-rosewood-elite [class*="bg-[#11151d]"],.anvya-rosewood-elite [class*="bg-[#0d1422]"],.anvya-rosewood-elite [class*="bg-[#20131a]"],.anvya-rosewood-elite [class*="bg-[#24151c]"],.anvya-rosewood-elite [class*="bg-[#28151d]"],.anvya-rosewood-elite [class*="bg-[#301c25]"]{background:#fff!important}
+.anvya-rosewood-elite [class*="bg-white/"],.anvya-rosewood-elite [class*="bg-slate-900"],.anvya-rosewood-elite [class*="bg-slate-800"],.anvya-rosewood-elite [class*="bg-slate-950"]{background:#f1f5f9!important}
+.anvya-rosewood-elite .anvya-premium-card,.anvya-rosewood-elite .anvya-rosewood-hero-panel,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"]>div{background:#fff!important;color:#111827!important;border-color:#e2e8f0!important;box-shadow:0 12px 32px rgba(15,23,42,.07)!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel h2,.anvya-rosewood-elite .anvya-rosewood-hero-panel p,.anvya-rosewood-elite .anvya-rosewood-hero-panel .anvya-activity p,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"] h2,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"] h3,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"] p,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"] li,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"] span{color:#334155!important}
+.anvya-rosewood-elite .anvya-rosewood-hero-panel h2 span{background-image:linear-gradient(90deg,#2563eb,#4f46e5)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.anvya-rosewood-elite .anvya-activity,.anvya-rosewood-elite .anvya-rosewood-hero-panel .anvya-activity,.anvya-rosewood-elite section[aria-labelledby="anvya-search-guide"] article{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#1e293b!important}
+.anvya-rosewood-elite [class*="border-white"],.anvya-rosewood-elite [class*="border-cyan-"],.anvya-rosewood-elite [class*="border-blue-"],.anvya-rosewood-elite [class*="border-violet-"],.anvya-rosewood-elite [class*="border-fuchsia-"]{border-color:#e2e8f0!important}
+.anvya-rosewood-elite button[class*="bg-white"],.anvya-rosewood-elite a[class*="bg-white"],.anvya-rosewood-elite .anvya-rosewood-hero-panel button{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+.anvya-rosewood-elite button[class*="text-white"],.anvya-rosewood-elite a[class*="text-white"]{color:#fff!important}
+.anvya-rosewood-elite input,.anvya-rosewood-elite textarea,.anvya-rosewood-elite select{background:#fff!important;color:#111827!important;border-color:#cbd5e1!important}
+.anvya-rosewood-elite input::placeholder,.anvya-rosewood-elite textarea::placeholder{color:#64748b!important;opacity:1}
+.anvya-rosewood-elite .rich-content{color:#334155!important}
+.anvya-rosewood-elite .anvya-glow-drift{opacity:.45}
+.anvya-rosewood-elite .anvya-premium-card:hover{border-color:#93c5fd!important;box-shadow:0 18px 42px rgba(37,99,235,.12)!important}
+.anvya-rosewood-elite a:not([class*="bg-"]){text-decoration-color:rgba(37,99,235,.35)}
+@media(prefers-reduced-motion:reduce){.anvya-rosewood-elite *,.anvya-rosewood-elite *::before,.anvya-rosewood-elite *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+</style>
 <div className="relative overflow-hidden border-b border-white/10 bg-[#11151d]">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
 <div className="pointer-events-none absolute -left-40 top-40 h-96 w-96 rounded-full bg-cyan-500/[.06] blur-[120px]"/>
