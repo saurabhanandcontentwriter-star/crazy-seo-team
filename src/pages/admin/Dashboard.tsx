@@ -386,6 +386,14 @@ const AdminDashboard = () => {
                     Auto-optimize for LLM SEO
                   </Button>
                   <Button variant="outline" onClick={() => setDraft(null)}>Cancel</Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setDraft((current) => current ? { ...current, publish_mode: "schedule", published: false } : current)}
+                    disabled={saving}
+                  >
+                    <CalendarClock size={16} className="mr-1" /> Schedule post
+                  </Button>
                   <Button onClick={savePost} disabled={saving} className="gradient-bg text-primary-foreground">
                     {saving ? <Loader2 size={16} className="mr-2 animate-spin" /> : null}
                     {draft.publish_mode === "schedule" ? "Schedule post" : draft.publish_mode === "publish" || (!draft.publish_mode && draft.published) ? "Save & publish" : "Save draft"}
