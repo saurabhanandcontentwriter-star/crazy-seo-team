@@ -69,6 +69,17 @@ export default function AnvyaFrame({ children }: { children: ReactNode }) {
         .anvya-mobile-nav{display:none}
         .anvya-framed-content{min-height:65vh;background:#f6f8fc}
         .anvya-framed-content>div{color:var(--anvya-ink)}
+        .anvya-framed-content .container{max-width:1180px}
+        .anvya-framed-content h1{color:#17223b;letter-spacing:-.045em;line-height:1.08}
+        .anvya-framed-content h2,.anvya-framed-content h3{color:#202b45;letter-spacing:-.025em}
+        .anvya-framed-content p{line-height:1.65}
+        .anvya-framed-content input,.anvya-framed-content textarea,.anvya-framed-content select{border-color:#dfe5f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px #17223b08}
+        .anvya-framed-content input:focus,.anvya-framed-content textarea:focus,.anvya-framed-content select:focus{border-color:#8278e8;box-shadow:0 0 0 3px #7568e51c;outline:none}
+        .anvya-framed-content [data-slot="card"],.anvya-framed-content .rounded-3xl.border,.anvya-framed-content .rounded-2xl.border{border-color:#e5eaf3;background:#fff;box-shadow:0 8px 28px #24345a0a}
+        .anvya-framed-content [data-slot="card"]:hover{border-color:#d8dcf2}
+        .anvya-framed-content button:not([data-variant="ghost"]){transition:transform .16s ease,box-shadow .16s ease}
+        .anvya-framed-content button:focus-visible,.anvya-framed-content a:focus-visible{outline:3px solid #8175e866;outline-offset:2px}
+        .anvya-framed-content img{border-radius:16px}
         .anvya-framed-content [class*="rounded-2xl"],.anvya-framed-content [class*="rounded-3xl"]{scroll-margin-top:100px}
         .anvya-framed-content [data-slot="card"],.anvya-framed-content .border.bg-card,.anvya-framed-content .bg-background.rounded-3xl{border-color:var(--anvya-line)}
         .anvya-global-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px max(24px,calc((100% - 1192px)/2));border-top:1px solid #e6eaf2;background:#fff;color:#7b8498;font-size:12px}
