@@ -120,6 +120,8 @@ const AdminDashboard = () => {
 
   const startNew = () => setDraft({ slug: "", title: "", description: "", content: "", tag: "SEO", author: "Crazy SEO Team", author_role: "Editorial", author_bio: "", author_linkedin: "", author_img: "", source: "manual", published: true, publish_mode: "publish", scheduled_at: "", target_keyword: "", meta_title: "", meta_description: "", hero_image: "", hero_image_alt: "" });
 
+  const startScheduled = () => setDraft({ slug: "", title: "", description: "", content: "", tag: "SEO", author: "Crazy SEO Team", author_role: "Editorial", author_bio: "", author_linkedin: "", author_img: "", source: "manual", published: false, publish_mode: "schedule", scheduled_at: "", target_keyword: "", meta_title: "", meta_description: "", hero_image: "", hero_image_alt: "" });
+
   const editPost = (p: any) => setDraft({
     id: p.id, slug: p.slug, title: p.title, description: p.description, content: mdToHtml(p.content),
     tag: p.tag, author: p.author, author_role: p.author_role, author_img: p.author_img,
@@ -303,7 +305,8 @@ const AdminDashboard = () => {
             </TabsList>
 
             <TabsContent value="posts" className="mt-4">
-              <div className="flex justify-end mb-4">
+              <div className="flex flex-wrap justify-end gap-2 mb-4">
+                <Button variant="outline" onClick={startScheduled}><CalendarClock size={16} className="mr-1" /> Schedule post</Button>
                 <Button onClick={startNew} className="gradient-bg text-primary-foreground"><Plus size={16} className="mr-1" /> New post</Button>
               </div>
               {loadingList ? (
@@ -499,7 +502,7 @@ const AdminDashboard = () => {
 
               <div className="rounded-xl border border-border bg-card p-4">
                 <h3 className="font-bold text-foreground mb-3">On-Page SEO Audit</h3>
-                {audit && (
+                {audit && (draft.title?.trim() || (draft.content || "").replace(/<[^>]*>/g, " ").trim()) ? (
                   <>
                     <div className="text-center py-3 mb-3 rounded-lg bg-secondary/40">
                       <p className={`text-5xl font-black ${audit.score >= 80 ? "text-[hsl(142,70%,40%)]" : audit.score >= 60 ? "text-[hsl(45,90%,40%)]" : "text-destructive"}`}>{audit.score}</p>
@@ -525,6 +528,11 @@ const AdminDashboard = () => {
                       ))}
                     </div>
                   </>
+                ) : (
+                  <div className="rounded-lg border border-dashed border-border bg-secondary/20 p-4 text-center">
+                    <p className="text-sm font-semibold text-foreground">SEO audit will start when you add content</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Add an article title or body text to see real-time checks. The empty editor is not scored as an SEO failure.</p>
+                  </div>
                 )}
               </div>
             </div>
