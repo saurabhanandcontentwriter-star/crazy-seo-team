@@ -263,6 +263,26 @@ const filtered=useMemo(()=>{
  .anvya-modern-shell .anvya-modern-dashboard-head{border-radius:18px!important}
 }
 @media(prefers-reduced-motion:reduce){.anvya-modern-shell *,.anvya-modern-shell *:before,.anvya-modern-shell *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ANVYA visual imagery refresh: editorial photography with accessible contrast */
+.anvya-modern-shell .anvya-rosewood-hero-panel{isolation:isolate}
+.anvya-modern-shell .anvya-rosewood-hero-panel:after{content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:52%;pointer-events:none;background-image:linear-gradient(90deg,#28151d 0%,rgba(40,21,29,.78) 25%,rgba(40,21,29,.18) 100%),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=82");background-size:cover;background-position:center 42%;opacity:.82;mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+.anvya-modern-shell .anvya-rosewood-hero-panel>.relative{z-index:1}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card{min-height:150px;align-items:flex-end;background-size:cover!important;background-position:center!important;isolation:isolate}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(20,12,18,.12) 0%,rgba(20,12,18,.72) 58%,rgba(20,12,18,.94) 100%);pointer-events:none}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:nth-child(1){background-image:url("https://images.unsplash.com/photo-1455390582262-044c649d7f1b?auto=format&fit=crop&w=700&q=78"),linear-gradient(135deg,#39212b,#21131b)!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:nth-child(2){background-image:url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=78"),linear-gradient(135deg,#39212b,#21131b)!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:nth-child(3){background-image:url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=78"),linear-gradient(135deg,#39212b,#21131b)!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:nth-child(4){background-image:url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=78"),linear-gradient(135deg,#39212b,#21131b)!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:nth-child(5){background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=78"),linear-gradient(135deg,#39212b,#21131b)!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card>div{z-index:1}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card>div.relative{align-items:flex-end;min-height:105px}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card>div.relative>div:first-child{background:rgba(255,247,242,.16)!important;border-color:rgba(255,247,242,.25)!important;color:#fff7f2!important;backdrop-filter:blur(10px)}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card .text-left>div:first-child{color:#fff7f2!important;font-size:1rem!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card .text-left>div:last-child{color:#f1deda!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card:hover{background-position:center 44%!important}
+@media(max-width:639px){.anvya-modern-shell .anvya-rosewood-hero-panel:after{width:100%;opacity:.28;background-image:linear-gradient(90deg,rgba(40,21,29,.88),rgba(40,21,29,.48)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=76")}.anvya-modern-shell .anvya-modern-categories .anvya-premium-card{min-height:138px}}
+@media(prefers-reduced-motion:reduce){.anvya-modern-shell .anvya-modern-categories .anvya-premium-card{animation:none!important}}
 </style>
 <div className="anvya-modern-hero relative overflow-hidden border-b border-slate-200 bg-white">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
