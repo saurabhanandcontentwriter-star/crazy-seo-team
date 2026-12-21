@@ -9,9 +9,9 @@ import SEOContentBlock from "@/components/SEOContentBlock";
 const SEOTools = () => (
   <div className="min-h-screen">
     <Helmet>
-      <title>Free SEO, AEO & GEO Tools 2026 | Crazy SEO Team</title>
-      <meta name="description" content="Talk to Our Team, AEO, GEO and LLM checkers plus keyword, schema, robots, sitemap, SERP and NLP tools. Run checks without login and download results." />
-      <link rel="canonical" href="/seo-tools" />
+      <title>Free SEO Tools: Audit, AEO, GEO & LLM Checker | Crazy SEO Team</title>
+      <meta name="description" content="Check website SEO, AEO, GEO and LLM-readiness with practical tools for audits, keywords, metadata, schema, robots.txt, sitemaps, SERP previews, NLP and internal links." />
+      <link rel="canonical" href="https://crazyseoteam.in/seo-tools" />
     </Helmet>
     <Navbar />
     <div className="pt-16">

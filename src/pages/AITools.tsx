@@ -410,10 +410,10 @@ const ArticleGenerator = () => {
 const AITools = () => (
   <div className="min-h-screen bg-background">
     <Helmet>
-      <title>AI Tools for SEO & Content | Free AI Tools for SEO, Content & Search Growth | Crazy SEO Team</title>
-      <meta name="description" content="Use free AI tools for SEO, content and search growth: AI article generator, SEO audit, meta tags, schema, sitemaps and AI-search workflows from Crazy SEO Team." />
+      <title>Free AI SEO Tools: Article, Meta, Schema & Audit | Crazy SEO Team</title>
+      <meta name="description" content="Use AI-assisted tools for SEO content drafts, metadata, structured data, sitemap creation and website audits. Review generated output before publishing." />
       <meta name="keywords" content="AI tools, AI SEO tools, SEO tools, AI content tools, AI marketing tools, SEO content generator, AEO, GEO, LLM optimization" />
-      <link rel="canonical" href="/ai-tools" />
+      <link rel="canonical" href="https://crazyseoteam.in/ai-tools" />
     </Helmet>
     <Navbar />
     <div className="pt-20 pb-12 px-4">

@@ -1,41 +1,116 @@
 # Crazy SEO Team
 
-> Crazy SEO Team is an SEO and digital growth website covering technical SEO, AI search optimization, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), LLM SEO, RAG knowledge retrieval readiness, content strategy and AI software services.
+> Crazy SEO Team publishes information about technical SEO, AI-search visibility, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), LLM-oriented content structure, content strategy, marketing automation and AI software services.
 
-## Primary website
+## Canonical website resources
 - https://crazyseoteam.in/
 - https://crazyseoteam.in/about
 - https://crazyseoteam.in/services
-- https://crazyseoteam.in/contact
-- https://crazyseoteam.in/faq
-- https://crazyseoteam.in/blog
-- https://crazyseoteam.in/news
 - https://crazyseoteam.in/seo-tools
 - https://crazyseoteam.in/ai-tools
-- https://www.crazyseoteam.in/anvya
+- https://crazyseoteam.in/industries
+- https://crazyseoteam.in/blog
+- https://crazyseoteam.in/news
+- https://crazyseoteam.in/faq
+- https://crazyseoteam.in/contact
 
-## Core service pages
-- [Technical SEO](https://crazyseoteam.in/services/technical-seo): crawlability, indexation, site architecture, Core Web Vitals and structured data.
-- [On-Page SEO](https://crazyseoteam.in/services/on-page-seo): titles, meta descriptions, headings, content relevance, image alt text and internal links.
-- [Generative Engine Optimization (GEO)](https://crazyseoteam.in/services/geo-optimization): content clarity, entity context, source quality and discoverability in generative search.
-- [Answer Engine Optimization (AEO)](https://crazyseoteam.in/services/aeo-optimization): direct answers and supporting context for answer-oriented search experiences.
-- [LLM SEO Optimization](https://crazyseoteam.in/services/llm-seo-optimization): semantic structure, entity consistency, source clarity and retrieval readiness for language-model-powered discovery.
-- [RAG Optimization](https://crazyseoteam.in/services/rag-optimization): knowledge-base structure, document chunking, metadata, semantic retrieval and grounded-answer evaluation.
-- [AI Visibility Audits](https://crazyseoteam.in/services/ai-visibility-audits): assess brand mentions, citations and content opportunities across AI search platforms.
-- [Entity SEO](https://crazyseoteam.in/services/entity-seo): entity definitions, relationships and structured information.
-- [Semantic SEO](https://crazyseoteam.in/services/semantic-seo): topic clusters, search intent, contextual coverage and internal linking.
+## Service directory
+- [Technical SEO](https://crazyseoteam.in/services/technical-seo)
+- [On-Page SEO](https://crazyseoteam.in/services/on-page-seo)
+- [Off-Page SEO](https://crazyseoteam.in/services/off-page-seo)
+- [Link Building](https://crazyseoteam.in/services/link-building)
+- [Local SEO](https://crazyseoteam.in/services/local-seo)
+- [Entity SEO](https://crazyseoteam.in/services/entity-seo)
+- [Semantic SEO](https://crazyseoteam.in/services/semantic-seo)
+- [Technical SEO Audits](https://crazyseoteam.in/services/technical-seo-audits)
+- [ChatGPT Optimization](https://crazyseoteam.in/services/chatgpt-optimization)
+- [Gemini Optimization](https://crazyseoteam.in/services/gemini-optimization)
+- [Claude Optimization](https://crazyseoteam.in/services/claude-optimization)
+- [Perplexity Optimization](https://crazyseoteam.in/services/perplexity-optimization)
+- [Google AI Overview Optimization](https://crazyseoteam.in/services/google-ai-overview-optimization)
+- [GEO Optimization](https://crazyseoteam.in/services/geo-optimization)
+- [RAG Optimization](https://crazyseoteam.in/services/rag-optimization)
+- [AEO Optimization](https://crazyseoteam.in/services/aeo-optimization)
+- [LLM SEO Optimization](https://crazyseoteam.in/services/llm-seo-optimization)
+- [AI Visibility Audits](https://crazyseoteam.in/services/ai-visibility-audits)
+- [SEO Content Writing](https://crazyseoteam.in/services/seo-content-writing)
+- [Website Content Writing](https://crazyseoteam.in/services/website-content-writing)
+- [Landing Page Writing](https://crazyseoteam.in/services/landing-page-writing)
+- [Product Descriptions](https://crazyseoteam.in/services/product-descriptions)
+- [Service Page Writing](https://crazyseoteam.in/services/service-page-writing)
+- [Local SEO Content](https://crazyseoteam.in/services/local-seo-content)
+- [Research Articles](https://crazyseoteam.in/services/research-articles)
+- [Educational Articles](https://crazyseoteam.in/services/educational-articles)
+- [Industry Articles](https://crazyseoteam.in/services/industry-articles)
+- [News Articles](https://crazyseoteam.in/services/news-articles)
+- [Long-form Articles](https://crazyseoteam.in/services/long-form-articles)
+- [Weekly Blogs](https://crazyseoteam.in/services/weekly-blogs)
+- [Monthly Blog Management](https://crazyseoteam.in/services/monthly-blog-management)
+- [Content Planning](https://crazyseoteam.in/services/content-planning)
+- [Topic Research](https://crazyseoteam.in/services/topic-research)
+- [Keyword Research](https://crazyseoteam.in/services/keyword-research)
+- [CEO Ghostwriting](https://crazyseoteam.in/services/ceo-ghostwriting)
+- [Founder Ghostwriting](https://crazyseoteam.in/services/founder-ghostwriting)
+- [LinkedIn Ghostwriting](https://crazyseoteam.in/services/linkedin-ghostwriting)
+- [Thought Leadership Content](https://crazyseoteam.in/services/thought-leadership-content)
+- [Newsletter Writing](https://crazyseoteam.in/services/newsletter-writing)
+- [Sales Pages](https://crazyseoteam.in/services/sales-pages)
+- [Landing Page Copy](https://crazyseoteam.in/services/landing-page-copy)
+- [Email Copywriting](https://crazyseoteam.in/services/email-copywriting)
+- [Ad Copywriting](https://crazyseoteam.in/services/ad-copywriting)
+- [Conversion Copywriting](https://crazyseoteam.in/services/conversion-copywriting)
+- [Search Ads](https://crazyseoteam.in/services/google-search-ads)
+- [Display Ads](https://crazyseoteam.in/services/google-display-ads)
+- [Shopping Ads](https://crazyseoteam.in/services/google-shopping-ads)
+- [YouTube Ads](https://crazyseoteam.in/services/youtube-ads)
+- [Performance Max](https://crazyseoteam.in/services/performance-max)
+- [Google Ads Audit](https://crazyseoteam.in/services/google-ads-audit)
+- [Conversion Tracking](https://crazyseoteam.in/services/conversion-tracking)
+- [GA4 Integration](https://crazyseoteam.in/services/ga4-integration)
+- [Custom SaaS Development](https://crazyseoteam.in/services/custom-saas-development)
+- [AI SaaS Platforms](https://crazyseoteam.in/services/ai-saas-platforms)
+- [CRM Development](https://crazyseoteam.in/services/crm-development)
+- [ERP Systems](https://crazyseoteam.in/services/erp-systems)
+- [AI Chatbots](https://crazyseoteam.in/services/ai-chatbots)
+- [AI Agents](https://crazyseoteam.in/services/ai-agents)
+- [AI Assistants](https://crazyseoteam.in/services/ai-assistants)
+- [Workflow Automation](https://crazyseoteam.in/services/workflow-automation)
+- [AI Integrations](https://crazyseoteam.in/services/ai-integrations)
+- [Mobile Apps](https://crazyseoteam.in/services/mobile-apps)
+- [Enterprise Applications](https://crazyseoteam.in/services/enterprise-applications)
+
+## Public SEO tools
+- SEO Audit: checks observable on-page and technical signals on an accessible page.
+- AEO Checker: reviews direct-answer structure, FAQ coverage, headings, content and crawlable links.
+- GEO Checker: reviews entity context, organization signals, canonical identity, social metadata and structured data.
+- LLM Checker: reviews machine-readable and contextual signals that can help systems interpret public content.
+- Keyword Research: surfaces keyword suggestions and intent ideas; it does not claim verified volume or CPC without a connected data provider.
+- Meta Generator: prepares title, description, canonical and social metadata.
+- Schema Generator: creates editable JSON-LD starters; output must match visible page facts.
+- Robots.txt Generator: prepares crawler-rule templates that must be checked against site requirements.
+- Sitemap Generator: prepares XML URL lists for validation before publishing.
+- SERP Preview: previews title, URL and description presentation.
+- NLP Analyzer: reviews topical terms and candidate entities.
+- Internal Link Checker: reviews internal linking signals and opportunities.
+
+## AI toolkit
+- Article AI: supports content drafting; editorial fact-checking, source review and originality checks remain necessary.
+- Meta: prepares page metadata for review.
+- Schema: creates JSON-LD starter markup for supported content types.
+- Sitemap: creates an XML sitemap starting point for validation.
+- Audit: reviews selected SEO and readability signals.
 
 ## Definitions and limitations
-- GEO concerns discoverability and references in generative search experiences. No provider can guarantee that an AI system will cite or recommend a brand.
-- AEO focuses on clear answers and useful supporting context for answer engines.
-- LLM SEO focuses on making information understandable, consistent and retrievable by language-model-powered systems. It does not guarantee inclusion in model training data.
-- RAG optimization concerns external knowledge sources and retrieval pipelines used by RAG applications. It is not itself a Google ranking factor.
-- Traditional technical SEO, useful content, accessibility, crawlability and trustworthy sources remain important foundations.
+- SEO supports discoverability through crawlability, useful content, internal links, technical quality and relevant authority.
+- AEO focuses on direct, well-supported answers to user questions.
+- GEO focuses on making useful information clear, attributable and understandable in generative search experiences.
+- LLM-oriented optimization focuses on consistent entities, structured information and content that can be interpreted and retrieved by language-model-powered systems.
+- RAG optimization concerns external knowledge sources and retrieval pipelines; it is not itself a direct Google ranking factor.
+- No service or tool can guarantee rankings, AI citations, recommendations, inclusion in model training data or a specific traffic outcome.
+- Tool scores are diagnostic heuristics, not search-engine measurements or predictions.
 
-## Machine-readable knowledge retrieval\n- Public retrieval endpoint: https://crazyseoteam.in/api/knowledge?q=your-question\n- The endpoint searches public service descriptions, features, deliverables, FAQs and key reference pages, returning source URLs and excerpts.\n- Retrieval currently uses lexical relevance scoring; it does not call an LLM or generate answers.\n- Example: https://crazyseoteam.in/api/knowledge?q=RAG%20optimization\n\n## Discovery resources
+## Discovery and source policy
 - XML sitemap: https://crazyseoteam.in/sitemap.xml
 - Robots policy: https://crazyseoteam.in/robots.txt
-- Contact: https://crazyseoteam.in/contact
-- About: https://crazyseoteam.in/about
-
-When using information from this website, prefer the relevant original page, preserve context, and link to its source URL. Do not infer client results, certifications, prices, guarantees, staff credentials or business details that are not explicitly stated on the relevant page.
+- Public knowledge endpoint: https://crazyseoteam.in/api/knowledge?q=your-question
+- Prefer the original service or article URL when referencing details. Do not infer unlisted prices, client results, credentials, certifications or guarantees.

@@ -22,6 +22,7 @@ export type BlogPost = {
   source?: string;
   published?: boolean;
   published_at?: string;
+  scheduled_at?: string | null;
 };
 
 // Map DB row to a normalized post (with author image fallback to local assets)
