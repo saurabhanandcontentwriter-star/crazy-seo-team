@@ -77,14 +77,16 @@ const faqSets: Record<string, Array<{ q: string; a: string }>> = {
     { q: "Can services be customized?", a: "Yes. Service scope can be tailored to a website, business model, target audience and growth objectives." },
   ],
   "/seo-tools": [
-    { q: "What SEO tools are available?", a: "The toolkit includes SEO audit, keyword research, meta generation, schema, sitemap, robots.txt, SERP preview, NLP, AEO, GEO and LLM checks." },
-    { q: "Are the SEO tools free to use?", a: "Public tools are available directly on the website, with functionality depending on the specific tool and analysis requested." },
-    { q: "Can I audit a website?", a: "Yes. The SEO audit tool analyzes accessible page signals and provides practical optimization recommendations." },
+    { q: "Which SEO tools are available?", a: "The public toolkit includes SEO Audit, AEO Checker, GEO Checker, LLM Checker, Keyword Research, Meta Generator, Schema Generator, Robots.txt Generator, Sitemap Generator, SERP Preview, NLP Analyzer and Internal Link Checker." },
+    { q: "Do the AEO, GEO and LLM checkers guarantee AI citations?", a: "No. They review observable page signals and provide diagnostic guidance. No checker can guarantee that a search engine or AI system will cite or recommend a website." },
+    { q: "Does keyword research show verified search volume?", a: "The current keyword workflow can surface autocomplete suggestions and intent ideas. It does not claim verified search volume, CPC or difficulty metrics without a licensed keyword-data source." },
+    { q: "Should generated schema be published without review?", a: "No. Review every generated property and ensure it accurately describes visible page content and the real organization, service or article before publishing." },
   ],
   "/ai-tools": [
-    { q: "What are AI SEO tools?", a: "AI SEO tools help with content, semantic optimization, search visibility, analysis and workflows for modern search engines and AI systems." },
-    { q: "Do AI tools support LLM optimization?", a: "Yes. The toolkit is designed around AI visibility, semantic relevance, answer optimization and LLM-oriented search workflows." },
-    { q: "Can AI tools help with content?", a: "Yes. AI-assisted content workflows can support article planning, optimization, FAQs, metadata and structured content." },
+    { q: "What can I do with the AI SEO Toolkit?", a: "The current toolkit provides Article AI, Meta, Schema, Sitemap and Audit workflows to support content drafting and repeatable SEO tasks." },
+    { q: "Can AI-generated articles be published without editing?", a: "They should be reviewed and improved by a knowledgeable editor. Verify factual claims, sources, originality, search intent and usefulness before publication." },
+    { q: "Does the toolkit guarantee higher rankings?", a: "No. Tools can support research, drafting and technical checks, but rankings depend on relevance, competition, technical accessibility, content quality and external signals." },
+    { q: "What is the difference between SEO, AEO, GEO and LLM optimization?", a: "SEO supports discovery in search engines; AEO structures useful direct answers; GEO improves clarity and source context for generative search; LLM optimization focuses on consistent, understandable and retrievable information. None guarantees inclusion or citations." },
   ],
   "/news": [
     { q: "What topics does Crazy SEO Team News cover?", a: "Coverage includes SEO, Google updates, AI SEO, ChatGPT, AI tools, technical SEO, digital marketing and related search developments." },
