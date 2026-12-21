@@ -9,19 +9,26 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Loader2, Plus, Trash2, Sparkles, LogOut, ExternalLink, CheckCircle2, AlertTriangle, XCircle, FileText, Wand2, Brain, Eye, BookOpen } from "lucide-react";
+import { Loader2, Plus, Trash2, Sparkles, LogOut, ExternalLink, CheckCircle2, AlertTriangle, XCircle, FileText, Wand2, Brain, Eye, BookOpen, CalendarClock } from "lucide-react";
 import { toast } from "sonner";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import BlogPreview from "@/components/blog/BlogPreview";
 import { analyzeReadability } from "@/lib/readability";
 
-type DraftPost = Partial<BlogPost> & { id?: string };
+type DraftPost = Partial<BlogPost> & { id?: string; publish_mode?: "draft" | "publish" | "schedule"; scheduled_at?: string | null };
 
 const StatusIcon = ({ status }: { status: "pass" | "warn" | "fail" }) => {
   if (status === "pass") return <CheckCircle2 size={16} className="text-[hsl(142,70%,40%)] shrink-0" />;
   if (status === "fail") return <XCircle size={16} className="text-destructive shrink-0" />;
   return <AlertTriangle size={16} className="text-[hsl(45,90%,50%)] shrink-0" />;
+};
+
+const toLocalDateTimeInput = (value?: string | null) => {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
 
 const quillModules = {
@@ -111,7 +118,7 @@ const AdminDashboard = () => {
     navigate("/admin/login", { replace: true });
   };
 
-  const startNew = () => setDraft({ slug: "", title: "", description: "", content: "", tag: "SEO", author: "Crazy SEO Team", author_role: "Editorial", author_bio: "", author_linkedin: "", author_img: "", source: "manual", published: true, target_keyword: "", meta_title: "", meta_description: "", hero_image: "", hero_image_alt: "" });
+  const startNew = () => setDraft({ slug: "", title: "", description: "", content: "", tag: "SEO", author: "Crazy SEO Team", author_role: "Editorial", author_bio: "", author_linkedin: "", author_img: "", source: "manual", published: true, publish_mode: "publish", scheduled_at: "", target_keyword: "", meta_title: "", meta_description: "", hero_image: "", hero_image_alt: "" });
 
   const editPost = (p: any) => setDraft({
     id: p.id, slug: p.slug, title: p.title, description: p.description, content: mdToHtml(p.content),
@@ -119,13 +126,17 @@ const AdminDashboard = () => {
     author_bio: p.author_bio, author_linkedin: p.author_linkedin,
     hero_image: p.hero_image, hero_image_alt: p.hero_image_alt,
     meta_title: p.meta_title, meta_description: p.meta_description,
-    target_keyword: p.target_keyword, source: p.source, published: p.published,
+    target_keyword: p.target_keyword, source: p.source, published: p.published, publish_mode: p.scheduled_at ? "schedule" : p.published ? "publish" : "draft", scheduled_at: toLocalDateTimeInput(p.scheduled_at),
   });
 
   const savePost = async () => {
     if (!draft) return;
     if (!draft.title || !draft.title.trim()) { toast.error("Title required"); return; }
     if (!draft.slug || !draft.slug.trim()) { toast.error("Slug required"); return; }
+    const publishMode = draft.publish_mode || (draft.published ? "publish" : "draft");
+    const scheduledDate = publishMode === "schedule" && draft.scheduled_at ? new Date(draft.scheduled_at) : null;
+    if (publishMode === "schedule" && (!scheduledDate || Number.isNaN(scheduledDate.getTime()))) { toast.error("Choose a valid schedule date and time"); return; }
+    if (publishMode === "schedule" && scheduledDate!.getTime() <= Date.now()) { toast.error("Schedule time must be in the future"); return; }
     setSaving(true);
     try {
       const payload = {
@@ -145,7 +156,9 @@ const AdminDashboard = () => {
         meta_description: draft.meta_description || null,
         target_keyword: draft.target_keyword || null,
         source: draft.source || "manual",
-        published: draft.published !== false,
+        published: publishMode === "publish",
+        scheduled_at: publishMode === "schedule" ? scheduledDate!.toISOString() : null,
+        ...(publishMode === "publish" ? { published_at: new Date().toISOString() } : {}),
       };
       let res;
       if (draft.id) {
@@ -154,7 +167,7 @@ const AdminDashboard = () => {
         res = await supabase.from("blog_posts").insert(payload);
       }
       if (res.error) throw res.error;
-      toast.success(draft.id ? "Post updated" : "Post created");
+      toast.success(publishMode === "schedule" ? "Post scheduled" : publishMode === "publish" ? (draft.id ? "Post updated and published" : "Post published") : (draft.id ? "Draft updated" : "Draft saved"));
       setDraft(null);
       loadPosts();
     } catch (e: any) {
@@ -195,6 +208,8 @@ const AdminDashboard = () => {
         target_keyword: a.target_keyword || aiKeyword || aiTopic,
         source: "ai",
         published: false,
+        publish_mode: "draft",
+        scheduled_at: "",
         hero_image: "",
       });
       setAiTopic(""); setAiKeyword("");
@@ -303,11 +318,12 @@ const AdminDashboard = () => {
                         <div className="flex-1 min-w-[200px]">
                           <div className="flex items-center gap-2 flex-wrap">
                             <h3 className="font-semibold text-foreground">{p.title}</h3>
-                            {!p.published && <Badge variant="outline" className="text-xs">Draft</Badge>}
+                            {p.scheduled_at && !p.published ? <Badge variant="outline" className="text-xs border-amber-500/40 text-amber-700"><CalendarClock size={11} className="mr-1" /> Scheduled</Badge> : !p.published ? <Badge variant="outline" className="text-xs">Draft</Badge> : <Badge variant="secondary" className="text-xs">Published</Badge>}
                             {p.source === "ai" && <Badge className="bg-primary/10 text-primary text-xs"><Sparkles size={10} className="mr-1" /> AI</Badge>}
                             {p.source === "seed" && <Badge variant="secondary" className="text-xs">Seed</Badge>}
                           </div>
                           <p className="text-xs text-muted-foreground">/blog/{p.slug} · {p.tag}</p>
+                          {p.scheduled_at && !p.published && <p className="mt-1 text-xs font-medium text-amber-700">Goes live: {new Date(p.scheduled_at).toLocaleString()}</p>}
                         </div>
                         <div className="text-right">
                           <p className={`text-2xl font-black ${scoreColor}`}>{a.score}<span className="text-xs text-muted-foreground">/100</span></p>
@@ -369,7 +385,7 @@ const AdminDashboard = () => {
                   <Button variant="outline" onClick={() => setDraft(null)}>Cancel</Button>
                   <Button onClick={savePost} disabled={saving} className="gradient-bg text-primary-foreground">
                     {saving ? <Loader2 size={16} className="mr-2 animate-spin" /> : null}
-                    {draft.published ? "Save & publish" : "Save draft"}
+                    {draft.publish_mode === "schedule" ? "Schedule post" : draft.publish_mode === "publish" || (!draft.publish_mode && draft.published) ? "Save & publish" : "Save draft"}
                   </Button>
                 </div>
               </div>
@@ -400,15 +416,14 @@ const AdminDashboard = () => {
                 <div><Label>Author role</Label><Input value={draft.author_role || ""} onChange={(e) => setDraft({ ...draft, author_role: e.target.value })} maxLength={80} /></div>
                 <div className="col-span-2"><Label>Author bio</Label><Textarea value={draft.author_bio || ""} onChange={(e) => setDraft({ ...draft, author_bio: e.target.value })} rows={2} maxLength={400} placeholder="Short author bio shown under the post." /></div>
                 <div className="col-span-2"><Label>Author LinkedIn URL</Label><Input value={draft.author_linkedin || ""} onChange={(e) => setDraft({ ...draft, author_linkedin: e.target.value })} placeholder="https://www.linkedin.com/in/username" maxLength={200} /></div>
-                <div className="col-span-2 flex items-center gap-4 flex-wrap">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="pubstate" checked={draft.published === false} onChange={() => setDraft({ ...draft, published: false })} />
-                    <span className="text-sm">Save as Draft</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="pubstate" checked={draft.published !== false} onChange={() => setDraft({ ...draft, published: true })} />
-                    <span className="text-sm">Publish (visible on site)</span>
-                  </label>
+                <div className="col-span-2 rounded-xl border border-border bg-muted/20 p-4 space-y-3">
+                  <Label className="font-semibold">Publishing options</Label>
+                  <div className="flex flex-wrap gap-x-5 gap-y-2">
+                    <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="pubstate" checked={(draft.publish_mode || (draft.published ? "publish" : "draft")) === "draft"} onChange={() => setDraft({ ...draft, publish_mode: "draft", published: false, scheduled_at: "" })} /><span className="text-sm">Save as draft</span></label>
+                    <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="pubstate" checked={(draft.publish_mode || (draft.published ? "publish" : "draft")) === "publish"} onChange={() => setDraft({ ...draft, publish_mode: "publish", published: true, scheduled_at: "" })} /><span className="text-sm">Publish now</span></label>
+                    <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="pubstate" checked={draft.publish_mode === "schedule"} onChange={() => setDraft({ ...draft, publish_mode: "schedule", published: false })} /><span className="text-sm">Schedule post</span></label>
+                  </div>
+                  {draft.publish_mode === "schedule" && <div className="max-w-sm space-y-1.5"><Label htmlFor="blog-scheduled-at">Publish date &amp; time</Label><Input id="blog-scheduled-at" type="datetime-local" min={toLocalDateTimeInput(new Date().toISOString())} value={draft.scheduled_at || ""} onChange={(e) => setDraft({ ...draft, scheduled_at: e.target.value })} /><p className="text-xs text-muted-foreground">Time uses your browser local timezone. The post will become public automatically.</p></div>}
                 </div>
                 <div className="col-span-2">
                   <Label>Content <span className="text-destructive">*</span></Label>
