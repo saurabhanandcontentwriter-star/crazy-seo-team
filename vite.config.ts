@@ -32,7 +32,11 @@ export default defineConfig(({ mode }) => ({
     ],
   },
   build: {
-    chunkSizeWarningLimit: 2000,
+    // Keep large-chunk warnings visible instead of masking them with a 2 MB limit.
+    chunkSizeWarningLimit: 1000,
+    // Keep small assets inline, but emit larger assets as cacheable files.
+    assetsInlineLimit: 4096,
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         manualChunks: {
