@@ -5,7 +5,7 @@ type Tool = { title: string; desc: string; icon: typeof Search; action: { kind: 
 const TOOLS: Tool[] = [
   { title: "Keyword Research", desc: "Generate keyword seeds, intent ideas and topical targets.", icon: Search, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "AI Article Generator", desc: "Create SEO-ready content in the AI toolkit.", icon: FileText, action: { kind: "route", to: "/ai-tools" }, badge: "Public" },
-  { title: "Website Audit", desc: "Run a real public-page technical and on-page check.", icon: Shield, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
+  { title: "SEO Audit", desc: "Review public-page technical and on-page SEO signals.", icon: Shield, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "LLM Checker", desc: "Check AI-readable entity, schema and content signals.", icon: Bot, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "GEO Checker", desc: "Generative Engine Optimization readiness score.", icon: Globe2, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "AEO Checker", desc: "Answer Engine Optimization readiness for direct answers and FAQs.", icon: MessageSquareQuote, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
@@ -14,9 +14,7 @@ const TOOLS: Tool[] = [
   { title: "Robots.txt Generator", desc: "Create a safe robots.txt starter with sitemap reference.", icon: FileCode, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "Sitemap Generator", desc: "Generate a clean XML sitemap starter.", icon: Map, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "SERP Preview", desc: "Preview title, URL and description as a search result.", icon: Eye, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
-  { title: "Competitor Analysis", desc: "Public-page benchmarking starter without login.", icon: Users, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
-  { title: "Content Planner", desc: "Generate topic and intent seeds for a content plan.", icon: CalendarDays, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
-  { title: "Internal Link Generator", desc: "Review a public URL and plan contextual internal links.", icon: Link2, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
+  { title: "Internal Link Checker", desc: "Review internal links and identify contextual linking opportunities.", icon: Link2, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
   { title: "NLP Analyzer", desc: "Extract visible entities and topical signals from a public page.", icon: Cpu, action: { kind: "scroll", to: "public-tools-lab" }, badge: "Public" },
 ];
 export default function SEOToolsGrid() {
