@@ -48,6 +48,7 @@ export type Database = {
           id: string
           published: boolean
           published_at: string
+          scheduled_at: string | null
           slug: string
           source: string
           tag: string
@@ -70,6 +71,7 @@ export type Database = {
           id?: string
           published?: boolean
           published_at?: string
+          scheduled_at?: string | null
           slug: string
           source?: string
           tag?: string
@@ -94,6 +96,7 @@ export type Database = {
           meta_title?: string | null
           published?: boolean
           published_at?: string
+          scheduled_at?: string | null
           slug?: string
           source?: string
           tag?: string
