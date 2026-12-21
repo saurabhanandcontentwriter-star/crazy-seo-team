@@ -177,7 +177,6 @@ const filtered=useMemo(()=>{
 .anvya-rosewood-elite .container.relative.z-10 > .flex.items-center.justify-between > a.group > div:first-child span{background-image:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 
 
-`}
 /* ANVYA full-page modern refresh: calm editorial layout, clear hierarchy, accessible contrast */
 .anvya-modern-shell{background:#f5f7fc!important;color:#172033!important;color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .anvya-modern-shell h1,.anvya-modern-shell h2,.anvya-modern-shell h3,.anvya-modern-shell h4{color:#111827!important;letter-spacing:-.035em}
@@ -304,7 +303,7 @@ const filtered=useMemo(()=>{
 .anvya-modern-shell .anvya-modern-content{padding-top:38px!important}
 .anvya-modern-shell .anvya-modern-dashboard-head{border-radius:26px!important;border-color:#e7e5f2!important;box-shadow:0 20px 55px rgba(34,31,68,.07)!important}
 @media(max-width:639px){.anvya-modern-shell .anvya-modern-hero{background:radial-gradient(ellipse at 50% 0%,rgba(121,91,231,.23),transparent 45%),linear-gradient(155deg,#17152b,#1e2b43)!important}.anvya-modern-shell .anvya-modern-preview{margin-top:28px!important}.anvya-modern-shell .anvya-modern-stats{padding-left:12px!important;padding-right:12px!important}}
-</style>
+`}</style>
 <div className="anvya-modern-hero relative overflow-hidden border-b border-slate-200 bg-white">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
 <div className="pointer-events-none absolute -left-40 top-40 h-96 w-96 rounded-full bg-cyan-500/[.06] blur-[120px]"/>
