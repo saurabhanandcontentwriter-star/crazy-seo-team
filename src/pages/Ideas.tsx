@@ -21,7 +21,7 @@ const filtered=useMemo(()=>{
  const textOf=(i:Idea)=>[i.title,i.content,i.subject,i.post_type].filter(Boolean).join(" ").toLowerCase();
  return ideas.filter(i=>(subject==="All"||i.subject===subject)&&(!q||textOf(i).includes(q.toLowerCase()))&&(feedMode!=="questions"||i.post_type==="question")&&(feedMode!=="following"||(i.user_id===currentUserId||friendStates[i.user_id]==="accepted"))).sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
 },[ideas,q,subject,feedMode,currentUserId,friendStates]);
- return <div className="anvya-page-in anvya-rosewood-elite anvya-modern-shell min-h-screen overflow-x-hidden bg-[#f5f7fc] text-slate-900">
+ return <div className="anvya-page-in anvya-modern-shell min-h-screen overflow-x-hidden bg-[#f5f7fc] text-slate-900">
 <style>{`
 @keyframes anvyaPageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes anvyaPageFloat{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(0,-6px,0)}50%{transform:translate3d(0,-12px,0)}75%{transform:translate3d(0,-5px,0)}}
