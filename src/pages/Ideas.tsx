@@ -283,6 +283,27 @@ const filtered=useMemo(()=>{
 .anvya-modern-shell .anvya-modern-categories .anvya-premium-card:hover{background-position:center 44%!important}
 @media(max-width:639px){.anvya-modern-shell .anvya-rosewood-hero-panel:after{width:100%;opacity:.28;background-image:linear-gradient(90deg,rgba(40,21,29,.88),rgba(40,21,29,.48)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=76")}.anvya-modern-shell .anvya-modern-categories .anvya-premium-card{min-height:138px}}
 @media(prefers-reduced-motion:reduce){.anvya-modern-shell .anvya-modern-categories .anvya-premium-card{animation:none!important}}
+
+/* Premium ANVYA homepage art direction — midnight violet, cyan and editorial imagery */
+.anvya-modern-shell .anvya-modern-hero{background:radial-gradient(ellipse at 12% 0%,rgba(121,91,231,.24),transparent 34%),radial-gradient(ellipse at 88% 12%,rgba(37,172,202,.16),transparent 30%),linear-gradient(145deg,#17152b 0%,#211d3d 48%,#172e43 100%)!important;border-color:rgba(255,255,255,.08)!important}
+.anvya-modern-shell .anvya-modern-hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+.anvya-modern-shell .anvya-modern-topbar{background:rgba(255,255,255,.075)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:0 12px 36px rgba(0,0,0,.16)!important;backdrop-filter:blur(22px)!important}
+.anvya-modern-shell .anvya-modern-topbar .text-xl{color:#fff!important}
+.anvya-modern-shell .anvya-modern-topbar .text-\[10px\]{color:#b8b3d1!important}
+.anvya-modern-shell .anvya-modern-topbar a>div:first-child{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.16)!important}
+.anvya-modern-shell .anvya-mobile-title{color:#fff!important;text-shadow:0 10px 45px rgba(0,0,0,.18)}
+.anvya-modern-shell .anvya-mobile-copy{color:#c7c5d8!important}
+.anvya-modern-shell .anvya-modern-hero .anvya-hero-in.mb-5{background:rgba(255,255,255,.075)!important;border-color:rgba(165,151,255,.28)!important;color:#d7d0ff!important}
+.anvya-modern-shell .anvya-modern-hero .anvya-hero-in.mb-5 span{background:#9b86ff!important}
+.anvya-modern-shell .anvya-modern-hero .anvya-hero-in a .bg-blue-600{background:linear-gradient(110deg,#7556e8,#9876ff)!important}
+.anvya-modern-shell .anvya-modern-hero .anvya-modern-preview{margin-top:48px!important}
+.anvya-modern-shell .anvya-modern-stats>div{background:rgba(255,255,255,.065)!important;border-color:rgba(255,255,255,.13)!important;box-shadow:0 18px 55px rgba(0,0,0,.16)!important}
+.anvya-modern-shell .anvya-modern-stats p.text-2xl{color:#fff!important}
+.anvya-modern-shell .anvya-modern-stats p.text-xs{color:#b8b3d1!important}
+.anvya-modern-shell .anvya-modern-categories .anvya-premium-card{box-shadow:0 18px 45px rgba(14,12,30,.22)!important;border-color:rgba(255,255,255,.18)!important}
+.anvya-modern-shell .anvya-modern-content{padding-top:38px!important}
+.anvya-modern-shell .anvya-modern-dashboard-head{border-radius:26px!important;border-color:#e7e5f2!important;box-shadow:0 20px 55px rgba(34,31,68,.07)!important}
+@media(max-width:639px){.anvya-modern-shell .anvya-modern-hero{background:radial-gradient(ellipse at 50% 0%,rgba(121,91,231,.23),transparent 45%),linear-gradient(155deg,#17152b,#1e2b43)!important}.anvya-modern-shell .anvya-modern-preview{margin-top:28px!important}.anvya-modern-shell .anvya-modern-stats{padding-left:12px!important;padding-right:12px!important}}
 </style>
 <div className="anvya-modern-hero relative overflow-hidden border-b border-slate-200 bg-white">
 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(100,160,175,.07),transparent_25%),radial-gradient(circle_at_88%_12%,rgba(125,110,160,.07),transparent_28%),radial-gradient(circle_at_50%_70%,rgba(90,120,160,.06),transparent_35%)]"/>
