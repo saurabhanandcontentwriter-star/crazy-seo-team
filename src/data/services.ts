@@ -79,13 +79,14 @@ const make = (
   features: string[],
   deliverables: string[] = ["Strategy & audit", "Implementation", "Monthly reporting", "Dedicated specialist"],
   faqs: { q: string; a: string }[] = [
-    { q: `What does ${title} include?`, a: `We start by reviewing your current site, goals and search landscape, then focus the work on the issues and opportunities that matter most for your business.` },
-    { q: "How do you report progress?", a: "You get clear reporting on the work completed, what changed, what we learned and what we recommend next. We do not promise a fixed ranking or traffic number." },
+    { q: `What does ${title} include?`, a: `${description} Depending on the agreed scope, the work can include ${features.slice(0, 4).join(", ")}. The final priorities are based on the website, audience and business goals.` },
+    { q: `Who can benefit from ${title}?`, a: `${tagline} This service can be relevant to businesses and organizations whose goals, audience and current website align with this work. Scope is confirmed after an initial review.` },
+    { q: `How is ${title} work measured?`, a: `Progress is reviewed against the agreed deliverables and relevant indicators, such as implementation quality, organic visibility, qualified enquiries or operational outcomes. Results vary by starting point, competition and execution; no fixed ranking or traffic result is promised.` },
   ],
 ): ServiceDef => {
   const seo = buildServiceSEO(category, title, slug);
   const metaTitle = `${seo.primaryKeyword} | Crazy SEO Team`.slice(0, 60);
-  const metaDescription = `${seo.primaryKeyword} from Crazy SEO Team. ${tagline} ${seo.secondaryKeywords.slice(0, 2).join(", ")}.`.slice(0, 160);
+  const metaDescription = `${seo.primaryKeyword}: ${description}`.replace(/\s+/g, " ").slice(0, 160);
   return { slug, category, title, tagline, description, features, deliverables, faqs, metaTitle, metaDescription, seo };
 };
 
