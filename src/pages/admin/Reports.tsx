@@ -139,15 +139,17 @@ export default function Reports() {
       </section>
       <Card><CardHeader><CardTitle className="flex items-center gap-2"><FileDown className="h-5 w-5"/>Report sections included</CardTitle><p className="text-sm text-muted-foreground">These sections are visible here and are also listed in the downloadable PDF report.</p></CardHeader><CardContent><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[
-          ["Website SEO summary", "Audit score, scanned pages and audit date", "Included"],
-          ["SEO issues", "Severity, affected URL and recommended fix", "Included after audit"],
-          ["Technical SEO", "Title, meta description, H1, image alt and content checks", "Included after audit"],
-          ["AI Search Readiness", "Crawler access, schema and answer clarity review", "Assessment guidance"],
-          ["Google Rank Tracker", "Keyword positions and ranking history", "Search data API required"],
-          ["AI Search Visibility", "ChatGPT, Gemini and Perplexity mentions/citations", "Provider required"],
-          ["Competitor Intelligence", "Competitor page audit; keyword/backlink gaps", "Partial / provider required"],
-          ["Core Web Vitals", "LCP, INP and CLS measurements", "PageSpeed / CrUX API required"],
-          ["AI Content Brief", "Generated topic outline and editorial checklist", brief ? "Included — generated" : "Included when generated"]
+          ["Overview", "SEO health, traffic and visibility summary", "Audit summary available"],
+          ["Site Explorer", "Domain overview and sampled page analysis", "Basic audit available"],
+          ["Keyword Explorer", "Volume, difficulty, CPC, intent and keyword ideas", "Keyword data provider required"],
+          ["Rank Tracker", "Keyword positions and history by location/device", "Search Console / rank API required"],
+          ["Backlink Explorer", "Referring domains, anchors and link history", "Backlink provider required"],
+          ["Competitor Research", "Domain, page and keyword-gap comparison", "Partial / provider required"],
+          ["Site Audit", "Technical issues, metadata, headings and crawl checks", "Basic checks available"],
+          ["Content Writer", "AI articles, briefs, outlines and FAQs", brief ? "Brief generated" : "Brief builder available"],
+          ["Content Optimizer", "Semantic terms and content coverage score", "Content data provider required"],
+          ["AI Visibility", "AI platform brand mentions and citations", "AI visibility provider required"],
+          ["Reports", "PDF and CSV exports of audit results", "Export available"]
         ].map(([name, detail, status]) => <div key={name} className="rounded-lg border p-3 space-y-1"><div className="font-semibold text-sm">{name}</div><p className="text-xs text-muted-foreground">{detail}</p><Badge variant={status.startsWith("Included") ? "secondary" : "outline"}>{status}</Badge></div>)}
       </div></CardContent></Card>
       <Card><CardHeader><CardTitle className="flex items-center gap-2"><WandSparkles className="h-5 w-5"/>AI SEO Content Brief Builder</CardTitle><p className="text-sm text-muted-foreground">Create a structured brief starter for a blog or landing page.</p></CardHeader><CardContent className="space-y-3"><div className="grid gap-2 sm:grid-cols-2"><Input value={briefTopic} onChange={e=>setBriefTopic(e.target.value)} placeholder="Content topic"/><Input value={briefKeyword} onChange={e=>setBriefKeyword(e.target.value)} placeholder="Primary keyword (optional)"/></div><Button onClick={generateBrief}>Generate content brief</Button>{brief&&<div className="space-y-2"><textarea readOnly value={brief} className="min-h-64 w-full rounded-md border bg-muted/30 p-3 text-sm"/><Button variant="outline" size="sm" onClick={()=>{navigator.clipboard.writeText(brief);toast.success("Brief copied");}}><Copy className="mr-2 h-4 w-4"/>Copy brief</Button></div>}</CardContent></Card>
