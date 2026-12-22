@@ -16,7 +16,10 @@ type Audit = { domain: string; auditedAt: string; score: number; pagesRead: numb
 export default function Reports() {
   const [url, setUrl] = useState("");
   const [audit, setAudit] = useState<Audit | null>(null);
-  const [busy, setBusy] = useState(false);\n  const [briefTopic, setBriefTopic] = useState("");\n  const [briefKeyword, setBriefKeyword] = useState("");\n  const [brief, setBrief] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [briefTopic, setBriefTopic] = useState("");
+  const [briefKeyword, setBriefKeyword] = useState("");
+  const [brief, setBrief] = useState("");
 
   const runAudit = async () => {
     const value = url.trim();
@@ -43,23 +46,52 @@ export default function Reports() {
   };
 
   const exportPdf = async () => {
-    if (!audit) return;
+    if (!audit) { toast.error("Run a website audit before exporting the PDF."); return; }
     try {
       const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);
       const doc = new jsPDF();
-      doc.setFontSize(20); doc.text("Website SEO Audit", 14, 20);
+      doc.setFontSize(20); doc.text("Website SEO & AI Intelligence Report", 14, 20);
       doc.setFontSize(11); doc.text("Domain: " + audit.domain, 14, 30);
       doc.text("Audit date: " + new Date(audit.auditedAt).toLocaleString(), 14, 37);
-      doc.text("On-page score: " + audit.score + "/100", 14, 44);
+      doc.text("On-page SEO score: " + audit.score + "/100", 14, 44);
       doc.text("Pages checked: " + audit.pagesRead, 14, 51);
-      autoTable(doc, { startY: 60, head: [["Severity", "Issue", "Page", "Recommended fix"]], body: audit.findings.map(f => [f.severity.toUpperCase(), f.title, f.url, f.fix]), styles: { fontSize: 8, cellWidth: "wrap" }, columnStyles: { 0: { cellWidth: 20 }, 1: { cellWidth: 38 }, 2: { cellWidth: 52 }, 3: { cellWidth: 70 } } });
-      const y = (doc as any).lastAutoTable.finalY + 12;
-      autoTable(doc, { startY: y, head: [["Page", "HTTP", "Title", "Words", "Images missing alt"]], body: audit.pages.map(p => [p.url, p.status, p.title || "Missing", p.words, p.missingAlt]), styles: { fontSize: 7 } });
-      doc.save(audit.domain + "-seo-audit.pdf"); toast.success("PDF report downloaded");
+      autoTable(doc, { startY: 60, head: [["Severity", "Issue", "Page", "Recommended fix"]], body: audit.findings.length ? audit.findings.map(f => [f.severity.toUpperCase(), f.title, f.url, f.fix]) : [["—", "No issues detected in this sample", "—", "Continue monitoring and validate with Search Console."]], styles: { fontSize: 8, cellWidth: "wrap" }, columnStyles: { 0: { cellWidth: 20 }, 1: { cellWidth: 38 }, 2: { cellWidth: 52 }, 3: { cellWidth: 70 } } });
+      let y = (doc as any).lastAutoTable.finalY + 12;
+      autoTable(doc, { startY: y, head: [["Page", "HTTP", "Title", "Words", "Images missing alt"]], body: audit.pages.map(p => [p.url, p.status || "Failed", p.title || "Missing", p.words, p.missingAlt]), styles: { fontSize: 7 } });
+      y = (doc as any).lastAutoTable.finalY + 12;
+      doc.setFontSize(14); doc.text("AI & SEO Growth Modules", 14, y);
+      autoTable(doc, { startY: y + 5, head: [["Module", "Report status", "What it covers"]], body: [
+        ["AI Search Readiness", "On-page sample checks only", "Crawler access, structured data, answer clarity and content expertise need deeper validation."],
+        ["Google Rank Tracker", "External API required", "Keyword positions, locations, devices and ranking history are not measured in this report."],
+        ["AI Search Visibility", "External data provider required", "ChatGPT, Gemini and Perplexity mentions/citations are not measured in this report."],
+        ["Competitor Intelligence", "Partial", "A competitor URL can be audited separately; keyword gaps and backlink comparison need a provider."],
+        ["Core Web Vitals", "PageSpeed/CrUX API required", "LCP, INP and CLS field metrics are not measured in this report."],
+        ["Technical SEO", "Included checks", "Titles, meta descriptions, H1 headings, image alt text and visible text sample."],
+        ["AI Content Brief Builder", brief ? "Brief included below" : "Available in Reports page", "Topic-led outline and editorial checklist."]
+      ], styles: { fontSize: 8, cellWidth: "wrap" } });
+      if (brief) {
+        y = (doc as any).lastAutoTable.finalY + 12;
+        doc.setFontSize(14); doc.text("Generated SEO Content Brief", 14, y);
+        const lines = doc.splitTextToSize(brief, 180);
+        doc.setFontSize(9);
+        let pos = y + 8;
+        for (const line of lines) {
+          if (pos > 275) { doc.addPage(); pos = 18; }
+          doc.text(line, 14, pos); pos += 5;
+        }
+      }
+      y = (doc as any).lastAutoTable.finalY + 12;
+      if (y > 270) { doc.addPage(); y = 18; }
+      doc.setFontSize(8); doc.text(doc.splitTextToSize(audit.notice, 180), 14, y);
+      doc.save(audit.domain + "-seo-ai-report.pdf"); toast.success("Complete SEO & AI PDF report downloaded");
     } catch { toast.error("PDF export failed"); }
   };
 
-  const generateBrief = () => {\n    if (!briefTopic.trim()) { toast.error("Topic enter karein."); return; }\n    setBrief("# SEO Content Brief: " + briefTopic.trim() + "\\n\\nPrimary keyword: " + (briefKeyword.trim() || "Select after keyword research") + "\\n\\n## Search intent\\nIdentify whether readers want to learn, compare, or take action. Match the page format to that intent.\\n\\n## Suggested outline\\n1. Clear introduction and direct answer\\n2. Core concepts and definitions\\n3. Step-by-step explanation\\n4. Examples, evidence and practical tips\\n5. Common mistakes and alternatives\\n6. Frequently asked questions\\n7. Helpful conclusion and next step\\n\\n## On-page checklist\\n- Write a unique title and meta description.\\n- Use one clear main H1 and descriptive subheadings.\\n- Add relevant internal links and descriptive image alt text.\\n- Cite reliable sources and include first-hand expertise.\\n- Review accuracy, originality and freshness before publishing.");\n  };\n  const high = audit?.findings.filter(f => f.severity === "high").length ?? 0;
+  const generateBrief = () => {
+    if (!briefTopic.trim()) { toast.error("Topic enter karein."); return; }
+    setBrief("# SEO Content Brief: " + briefTopic.trim() + "\\n\\nPrimary keyword: " + (briefKeyword.trim() || "Select after keyword research") + "\\n\\n## Search intent\\nIdentify whether readers want to learn, compare, or take action. Match the page format to that intent.\\n\\n## Suggested outline\\n1. Clear introduction and direct answer\\n2. Core concepts and definitions\\n3. Step-by-step explanation\\n4. Examples, evidence and practical tips\\n5. Common mistakes and alternatives\\n6. Frequently asked questions\\n7. Helpful conclusion and next step\\n\\n## On-page checklist\\n- Write a unique title and meta description.\\n- Use one clear main H1 and descriptive subheadings.\\n- Add relevant internal links and descriptive image alt text.\\n- Cite reliable sources and include first-hand expertise.\\n- Review accuracy, originality and freshness before publishing.");
+  };
+  const high = audit?.findings.filter(f => f.severity === "high").length ?? 0;
   const medium = audit?.findings.filter(f => f.severity === "medium").length ?? 0;
   const low = audit?.findings.filter(f => f.severity === "low").length ?? 0;
 
