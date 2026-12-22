@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, Loader2, FileDown, Globe, AlertTriangle, CheckCircle2, ExternalLink, BrainCircuit, Bot, Target, Gauge, FileText, WandSparkles, Copy, Sparkles } from "lucide-react";
+import { ArrowLeft, Search, Loader2, FileDown, Globe, AlertTriangle, CheckCircle2, ExternalLink, BrainCircuit, Bot, Target, Gauge, FileText, WandSparkles, Copy, Sparkles, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 type Finding = { id: string; severity: "high" | "medium" | "low"; title: string; fix: string; url: string };
@@ -75,13 +75,18 @@ export default function Reports() {
       y = (doc as any).lastAutoTable.finalY + 12;
       doc.setFontSize(14); doc.text("AI & SEO Growth Modules", 14, y);
       autoTable(doc, { startY: y + 5, head: [["Module", "Report status", "What it covers"]], body: [
-        ["AI Search Readiness", "On-page sample checks only", "Crawler access, structured data, answer clarity and content expertise need deeper validation."],
-        ["Google Rank Tracker", "External API required", "Keyword positions, locations, devices and ranking history are not measured in this report."],
-        ["AI Search Visibility", "External data provider required", "ChatGPT, Gemini and Perplexity mentions/citations are not measured in this report."],
-        ["Competitor Intelligence", "Partial", "A competitor URL can be audited separately; keyword gaps and backlink comparison need a provider."],
-        ["PageSpeed / Core Web Vitals", "Google PageSpeed lab data included when available", "Mobile Lighthouse performance, accessibility, best-practices and SEO scores with LCP, INP, CLS, FCP and TBT. CrUX field data remains separate."],
-        ["Technical SEO", "Included checks", "Titles, meta descriptions, H1 headings, image alt text and visible text sample."],
-        ["AI Content Brief Builder", brief ? "Brief included below" : "Available in Reports page", "Topic-led outline and editorial checklist."]
+        ["Overview", "Audit summary", "On-page score, pages scanned, issue counts and available PageSpeed results."],
+        ["Site Explorer", "Basic domain audit", "Sampled same-domain pages, HTTP status, titles, descriptions and content checks."],
+        ["Keyword Explorer", "Provider required", "Search volume, keyword difficulty, CPC, intent and related terms."],
+        ["Rank Tracker", "Search Console / rank API required", "Keyword positions by location/device and ranking history."],
+        ["Backlink Explorer", "Backlink provider required", "Referring domains, anchor text, new/lost links and backlink gaps."],
+        ["Competitor Research", "Partial", "Competitor URL can be audited; keyword and backlink gap data require a provider."],
+        ["Site Audit", "Basic checks included", "Titles, meta descriptions, H1 headings, image alt text and visible text sample."],
+        ["Content Writer", brief ? "Brief included below" : "Brief builder available", "Topic-led outline and editorial checklist."],
+        ["Content Optimizer", "Provider required", "Semantic terms, content coverage and competitor-based recommendations."],
+        ["AI Visibility", "Provider required", "ChatGPT, Gemini and Perplexity brand mentions/citations."],
+        ["Reports", "PDF / CSV available", "Audit findings, scanned pages, PageSpeed results and module status."],
+        ["PageSpeed / Core Web Vitals", "Google PageSpeed lab data included when available", "Mobile Lighthouse performance, accessibility, best-practices and SEO scores with LCP, INP, CLS, FCP and TBT. CrUX field data remains separate."]
       ], styles: { fontSize: 8, cellWidth: "wrap" } });
       if (brief) {
         y = (doc as any).lastAutoTable.finalY + 12;
@@ -115,14 +120,21 @@ export default function Reports() {
     <main className="container mx-auto max-w-6xl px-4 py-7 space-y-6">
       <Card><CardContent className="p-5 space-y-4"><div><h2 className="text-lg font-bold flex items-center gap-2"><Globe className="w-5 h-5 text-primary" />Enter website URL</h2><p className="text-sm text-muted-foreground mt-1">Public website ka URL enter karein. Audit up to 10 same-domain pages ko sample karega.</p></div><div className="flex flex-col sm:flex-row gap-2"><Input value={url} onChange={e => setUrl(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !busy) runAudit(); }} placeholder="https://example.com" type="url" /><Button onClick={runAudit} disabled={busy || !url.trim()}>{busy ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Auditing…</> : <><Search className="w-4 h-4 mr-2" />Run SEO Audit</>}</Button></div><p className="text-xs text-muted-foreground">Only public websites can be audited. Private, localhost and internal network URLs are blocked.</p></CardContent></Card>
       <section className="space-y-3">
-        <div><h2 className="text-lg font-bold flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary"/>SEO & AI growth toolkit</h2><p className="text-sm text-muted-foreground">Useful workflows available here. External-data modules are clearly marked until their providers are connected.</p></div>
+        <div><h2 className="text-lg font-bold flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary"/>SEO & AI growth toolkit</h2><p className="text-sm text-muted-foreground">Useful workflows available here. Ahrefs/Semrush-inspired research workflows in one place. Provider-dependent metrics are labelled until connected.</p></div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Card><CardContent className="p-4 space-y-2"><BrainCircuit className="h-5 w-5 text-primary"/><h3 className="font-semibold">AI Search Readiness</h3><p className="text-xs text-muted-foreground">Review crawl access, structured data, clear answers and content expertise from your audit findings.</p><Badge variant="secondary">On-page checks</Badge></CardContent></Card>
-          <Card><CardContent className="p-4 space-y-2"><Target className="h-5 w-5 text-primary"/><h3 className="font-semibold">Google Rank Tracker</h3><p className="text-xs text-muted-foreground">Keyword positions and location history require Google Search Console or a rank-data provider.</p><Badge variant="outline">API required</Badge></CardContent></Card>
-          <Card><CardContent className="p-4 space-y-2"><Bot className="h-5 w-5 text-primary"/><h3 className="font-semibold">AI Search Visibility</h3><p className="text-xs text-muted-foreground">ChatGPT, Gemini and Perplexity brand mentions/citations need an external visibility data source.</p><Badge variant="outline">Data provider required</Badge></CardContent></Card>
-          <Card><CardContent className="p-4 space-y-2"><Gauge className="h-5 w-5 text-primary"/><h3 className="font-semibold">Core Web Vitals</h3><p className="text-xs text-muted-foreground">Lighthouse mobile lab metrics are fetched from Google PageSpeed Insights; real-user CrUX field data is separate.</p><Badge variant="outline">API required</Badge></CardContent></Card>
-          <Card><CardContent className="p-4 space-y-2"><Globe className="h-5 w-5 text-primary"/><h3 className="font-semibold">Competitor Intelligence</h3><p className="text-xs text-muted-foreground">Run the audit on a competitor URL; keyword gaps and backlinks require SEO data-provider access.</p><Badge variant="secondary">Competitor page audit</Badge></CardContent></Card>
-          <Card><CardContent className="p-4 space-y-2"><FileText className="h-5 w-5 text-primary"/><h3 className="font-semibold">Technical SEO</h3><p className="text-xs text-muted-foreground">Current scan checks titles, descriptions, headings, image alt text and visible content.</p><Badge variant="secondary">Included in audit</Badge></CardContent></Card>
+          {[
+            { icon: Gauge, name: "Overview", detail: "SEO health, traffic and visibility summary.", status: "Audit summary available" },
+            { icon: Globe, name: "Site Explorer", detail: "Domain overview, sampled pages and on-page analysis.", status: "Basic domain audit available" },
+            { icon: Search, name: "Keyword Explorer", detail: "Keyword ideas, search volume, difficulty, CPC and intent.", status: "Keyword data provider required" },
+            { icon: Target, name: "Rank Tracker", detail: "Keyword positions, device/location breakdown and history.", status: "Search Console / rank API required" },
+            { icon: ExternalLink, name: "Backlink Explorer", detail: "Referring domains, anchors, new/lost links and link gaps.", status: "Backlink data provider required" },
+            { icon: BrainCircuit, name: "Competitor Research", detail: "Compare domains, pages, keyword gaps and content opportunities.", status: "URL audit available; research API required" },
+            { icon: ShieldCheck, name: "Site Audit", detail: "Technical issues, metadata, headings, image alt and crawl checks.", status: "Basic crawl checks available" },
+            { icon: WandSparkles, name: "Content Writer", detail: "AI articles, briefs, outlines, FAQs and metadata.", status: "Brief builder available" },
+            { icon: FileText, name: "Content Optimizer", detail: "Semantic terms, content coverage and competitor-based recommendations.", status: "Content scoring provider required" },
+            { icon: Bot, name: "AI Visibility", detail: "Brand mentions and citations across AI search platforms.", status: "AI visibility provider required" },
+            { icon: FileDown, name: "Reports", detail: "Export audit findings, page details and performance as PDF or CSV.", status: "PDF / CSV available" }
+          ].map((module) => <Card key={module.name}><CardContent className="p-4 space-y-2"><module.icon className="h-5 w-5 text-primary"/><h3 className="font-semibold">{module.name}</h3><p className="text-xs text-muted-foreground min-h-9">{module.detail}</p><Badge variant={module.status.includes("available") || module.status.includes("Available") ? "secondary" : "outline"}>{module.status}</Badge></CardContent></Card>)}
         </div>
       </section>
       <Card><CardHeader><CardTitle className="flex items-center gap-2"><FileDown className="h-5 w-5"/>Report sections included</CardTitle><p className="text-sm text-muted-foreground">These sections are visible here and are also listed in the downloadable PDF report.</p></CardHeader><CardContent><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
