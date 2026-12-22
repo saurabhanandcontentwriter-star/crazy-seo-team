@@ -1,4 +1,4 @@
-import { services } from "../src/data/services";
+import { services } from "../src/data/services.js";
 
 type KnowledgeDocument = {
   id: string;
