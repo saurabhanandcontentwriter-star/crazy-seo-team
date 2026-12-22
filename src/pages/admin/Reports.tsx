@@ -23,9 +23,9 @@ export default function Reports() {
     if (!value) { toast.error("Website URL enter karein."); return; }
     setBusy(true); setAudit(null);
     try {
-      const { data, error } = await supabase.functions.invoke("public-site-audit", { body: { url: value } });
-      if (error) throw error;
-      if (!data?.ok) throw new Error(data?.error || "Audit complete nahi hua.");
+      const response = await fetch("/api/site-audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: value }) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.ok) throw new Error(data?.error || `Audit request failed (${response.status}).`);
       setAudit(data as Audit);
       toast.success("Website audit complete");
     } catch (error) {
