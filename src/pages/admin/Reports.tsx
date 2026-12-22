@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -39,7 +38,6 @@ const downloadCsv = (filename: string, rows: (string | number)[][]) => {
 };
 
 const Reports = () => {
-  const { loading: authLoading, user, isAdmin } = useAuth();
   const [period, setPeriod] = useState("30");
   const [data, setData] = useState<ReportData>(emptyData);
   const [loading, setLoading] = useState(true);
@@ -47,7 +45,6 @@ const Reports = () => {
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
 
   const loadReport = useCallback(async (quiet = false) => {
-    if (!user || !isAdmin) return;
     if (quiet) setRefreshing(true); else setLoading(true);
     const since = new Date(Date.now() - Number(period) * 86400000).toISOString();
     try {
@@ -76,7 +73,7 @@ const Reports = () => {
     } finally {
       setLoading(false); setRefreshing(false);
     }
-  }, [user, isAdmin, period]);
+  }, [period]);
 
   useEffect(() => { loadReport(); }, [loadReport]);
 
@@ -169,8 +166,7 @@ const Reports = () => {
     } catch (error) { console.error(error); toast.error("PDF export failed"); }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen flex items-center justify-center bg-background"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
-  if (!isAdmin) return <div className="container mx-auto px-4 py-16 text-center"><h1 className="text-xl font-bold">Admin access required</h1><p className="text-sm text-muted-foreground mt-2">This report center is available to administrators only.</p><Button asChild className="mt-4"><Link to="/">Go to website</Link></Button></div>;
+  if (loading) return <div className="min-h-screen flex items-center justify-center bg-background"><div className="text-center"><Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" /><p className="mt-3 text-sm text-muted-foreground">Loading report data…</p></div></div>;
 
   const Stat = ({ icon: Icon, label, value, note }: { icon: any; label: string; value: number; note: string }) => (
     <Card><CardContent className="p-4 flex items-start justify-between gap-3"><div><p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">{label}</p><p className="text-3xl font-black mt-1 tabular-nums">{value.toLocaleString()}</p><p className="text-xs text-muted-foreground mt-1">{note}</p></div><div className="p-2 rounded-lg bg-primary/10 text-primary"><Icon className="w-5 h-5" /></div></CardContent></Card>
