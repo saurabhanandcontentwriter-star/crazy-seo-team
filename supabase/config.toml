@@ -35,3 +35,6 @@ verify_jwt = false
 
 [functions.crm-team-auth]
 verify_jwt = false
+
+[functions.public-site-audit]
+verify_jwt = false
