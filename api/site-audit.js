@@ -1,5 +1,5 @@
-const dns = require("node:dns").promises;
-const net = require("node:net");
+import dns from "node:dns/promises";
+import net from "node:net";
 
 const blocked = (ip) => {
   if (net.isIPv4(ip)) {
@@ -13,7 +13,7 @@ const blocked = (ip) => {
 };
 const json = (res, status, body) => res.status(status).setHeader("Cache-Control", "no-store").json(body);
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "POST required." });
   try {
     let raw = String(req.body?.url || "").trim();
