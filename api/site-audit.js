@@ -66,9 +66,44 @@ export default async function handler(req, res) {
         pages.push({ url: next, status: 0, title: "", description: "", h1: [], words: 0, images: 0, missingAlt: 0, links: 0 });
       }
     }
+    let performance = null;
+    let performanceNotice = "";
+    try {
+      const psiUrl = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" + encodeURIComponent(start.href) + "&strategy=mobile&category=performance&category=accessibility&category=best-practices&category=seo";
+      const psiResponse = await fetch(psiUrl, { signal: AbortSignal.timeout(25000) });
+      if (psiResponse.ok) {
+        const psi = await psiResponse.json();
+        const audits = psi.lighthouseResult?.audits || {};
+        const scoreOf = (key) => {
+          const value = psi.lighthouseResult?.categories?.[key]?.score;
+          return typeof value === "number" ? Math.round(value * 100) : null;
+        };
+        const metric = (key) => {
+          const a = audits[key];
+          return a ? { value: a.displayValue || null, score: a.score ?? null } : null;
+        };
+        performance = {
+          strategy: "mobile",
+          performanceScore: scoreOf("performance"),
+          accessibilityScore: scoreOf("accessibility"),
+          bestPracticesScore: scoreOf("best-practices"),
+          seoScore: scoreOf("seo"),
+          lcp: metric("largest-contentful-paint"),
+          inp: metric("interaction-to-next-paint") || metric("experimental-interaction-to-next-paint"),
+          cls: metric("cumulative-layout-shift"),
+          fcp: metric("first-contentful-paint"),
+          tbt: metric("total-blocking-time"),
+          source: "Google PageSpeed Insights Lighthouse lab data"
+        };
+      } else {
+        performanceNotice = "Google PageSpeed Insights did not return a result (HTTP " + psiResponse.status + ").";
+      }
+    } catch {
+      performanceNotice = "Google PageSpeed Insights could not be reached. Retry the audit later.";
+    }
     const unique = [...new Map(findings.map(f => [f.id + "|" + f.url, f])).values()];
     const score = Math.max(0, Math.min(100, 100 - unique.reduce((n, f) => n + (f.severity === "high" ? 12 : f.severity === "medium" ? 6 : 3), 0)));
-    return json(res, 200, { ok: true, domain: start.hostname, auditedAt: new Date().toISOString(), score, pagesRead: pages.length, findings: unique, pages, notice: "Sample on-page technical/content audit only. It does not measure Google rankings, backlinks, traffic, real-user Core Web Vitals or keyword volume." });
+    return json(res, 200, { ok: true, domain: start.hostname, auditedAt: new Date().toISOString(), score, pagesRead: pages.length, findings: unique, pages, performance, performanceNotice, notice: "Sample on-page technical/content audit only. It does not measure Google rankings, backlinks, traffic, real-user Core Web Vitals (the included PageSpeed results are Lighthouse lab data) or keyword volume." });
   } catch (error) {
     return json(res, 502, { error: error instanceof Error ? error.message : "Could not fetch the website. Please try again." });
   }
