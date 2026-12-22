@@ -88,3 +88,6 @@ jobs:
 
       - name: Deploy AI Customer Discovery function
         run: supabase functions deploy ai-customer-discovery --project-ref "${SUPABASE_PROJECT_REF}" --no-verify-jwt
+
+      - name: Deploy Public Website SEO Audit function
+        run: supabase functions deploy public-site-audit --project-ref "${SUPABASE_PROJECT_REF}" --no-verify-jwt
