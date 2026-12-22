@@ -22,6 +22,7 @@ export default function Reports() {
   const [briefKeyword, setBriefKeyword] = useState("");
   const [brief, setBrief] = useState("");
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
+  const [selectedSignature, setSelectedSignature] = useState<string | null>(null);
 
   const runAudit = async () => {
     const value = url.trim();
@@ -158,6 +159,61 @@ export default function Reports() {
           {(selectedModule === "Overview" || selectedModule === "Site Explorer" || selectedModule === "Site Audit" || selectedModule === "Competitor Research") && <Button size="sm" onClick={() => document.getElementById("website-audit-input")?.scrollIntoView({behavior:"smooth",block:"center"})}>Go to website audit</Button>}
           {selectedModule === "Reports" && <p className="text-xs">PDF and CSV export buttons appear after an audit completes.</p>}
         </CardContent></Card>}
+      </section>
+      <section className="space-y-3">
+        <div><h2 className="text-lg font-bold flex items-center gap-2"><BrainCircuit className="h-5 w-5 text-primary"/>Crazy SEO signature tools</h2><p className="text-sm text-muted-foreground">15 specialist workflows. Select a tool to see its purpose, inputs and data requirements.</p></div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["SEO Opportunity Radar","Prioritise keywords and pages using verified Search Console performance, audit issues and business relevance.","Needs Search Console data for measured opportunities."],
+            ["Backlink Gap Intelligence","Compare referring domains across your site and competitors; identify link prospects.","Needs a backlink index provider."],
+            ["Keyword Gap Matrix","Find missing, weak and shared keywords across up to four domains.","Needs keyword and competitor ranking data."],
+            ["AI Brand Radar","Track brand mentions and citations across AI answer platforms.","Needs AI search monitoring data."],
+            ["Content Decay Detector","Find pages whose clicks, impressions or engagement have declined over time.","Needs connected analytics or Search Console history."],
+            ["Cannibalization Finder","Identify multiple pages receiving impressions for overlapping queries.","Needs Search Console query-to-page data."],
+            ["Internal Link Architect","Find orphan pages and relevant internal-link suggestions from crawled pages.","Basic crawl sample is available after an audit; full-site coverage needs a deeper crawl."],
+            ["SERP Intent Analyzer","Classify search intent and compare the formats appearing in search results.","Needs a SERP data provider for live result analysis."],
+            ["Schema Doctor","Validate structured data types and flag common JSON-LD issues.","A structured-data crawl/validator integration is required."],
+            ["Local SEO Grid","Compare local visibility across locations and map-grid points.","Needs a local rank tracking provider and configured locations."],
+            ["SEO Recovery Assistant","Investigate traffic or ranking drops against page, query and technical changes.","Needs historical Search Console and analytics data."],
+            ["Competitor Change Radar","Monitor competitor pages for content, title and structural changes.","Needs scheduled crawling and stored snapshots."],
+            ["AI Content Optimizer","Review content coverage, entities, headings and useful answer completeness.","Basic editorial checks can be made from supplied content; SERP scoring needs provider data."],
+            ["SEO Forecast Studio","Model possible traffic scenarios from historical performance and assumptions.","Needs historical analytics/Search Console data; forecasts are scenarios, not guarantees."],
+            ["Agency Command Center","Manage client projects, tasks, recurring audits and branded reports.","Needs client workspace, permissions and scheduling setup."]
+          ].map(([name,detail,requirement])=><button type="button" key={name} onClick={()=>setSelectedSignature(selectedSignature===name?null:name)} className="text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><Card className={selectedSignature===name?"h-full border-primary ring-1 ring-primary":"h-full hover:border-primary/60"}><CardContent className="p-4 space-y-2"><div className="flex items-center justify-between"><Sparkles className="h-5 w-5 text-primary"/><span className="text-xs text-muted-foreground">{selectedSignature===name?"Selected":"View details →"}</span></div><h3 className="font-semibold text-sm">{name}</h3><p className="text-xs text-muted-foreground min-h-12">{detail}</p><Badge variant="outline">Workflow specification</Badge></CardContent></Card></button>)}
+        </div>
+        {selectedSignature && <Card className="border-primary/40"><CardContent className="p-4 space-y-2"><div className="flex items-center justify-between"><h3 className="font-semibold">{selectedSignature}</h3><Button size="sm" variant="ghost" onClick={()=>setSelectedSignature(null)}>Close</Button></div><p className="text-sm text-muted-foreground">{({
+          "SEO Opportunity Radar":"Combine verified query impressions, page performance and audit findings to rank practical SEO tasks. No opportunity score should be shown until the source data is connected.",
+          "Backlink Gap Intelligence":"Compare competitor referring-domain lists, filter domains that do not link to your site, then review relevance and editorial fit.",
+          "Keyword Gap Matrix":"Compare your domain with up to three competitors and group missing, weak and shared queries by intent and landing page.",
+          "AI Brand Radar":"Collect repeatable prompts, check brand and competitor mentions, and record cited URLs with date and platform.",
+          "Content Decay Detector":"Compare equivalent date ranges for clicks, impressions and engagement, then flag pages with sustained declines.",
+          "Cannibalization Finder":"Group queries that receive impressions for multiple URLs and review whether pages serve distinct intents before changing them.",
+          "Internal Link Architect":"Use crawled page topics and existing links to suggest contextual internal links and identify orphaned pages.",
+          "SERP Intent Analyzer":"Review current result types and classify intent; refresh results on a schedule because SERPs change.",
+          "Schema Doctor":"Parse JSON-LD and microdata, validate syntax and required properties, then link to the applicable schema guidance.",
+          "Local SEO Grid":"Track map-pack visibility at configured geographic points and compare changes over time.",
+          "SEO Recovery Assistant":"Correlate traffic changes with query/page changes, indexing signals and site releases; show possible causes, not certainty.",
+          "Competitor Change Radar":"Store dated page snapshots and highlight meaningful title, heading, content and link changes.",
+          "AI Content Optimizer":"Check topical coverage and usefulness against a brief; editorial scores must be clearly labelled as internal guidance.",
+          "SEO Forecast Studio":"Project ranges using historical trends and explicit assumptions; label forecasts as scenarios rather than promised results.",
+          "Agency Command Center":"Organise client sites, team access, audit schedules, tasks and white-label report delivery."
+        } as Record<string,string>)[selectedSignature]}</p><p className="text-xs text-muted-foreground">Data requirement: {({
+          "SEO Opportunity Radar":"Google Search Console / analytics connection.",
+          "Backlink Gap Intelligence":"Backlink database provider.",
+          "Keyword Gap Matrix":"Keyword and SERP database provider.",
+          "AI Brand Radar":"AI visibility monitoring provider.",
+          "Content Decay Detector":"Historical analytics or Search Console data.",
+          "Cannibalization Finder":"Search Console query-to-page history.",
+          "Internal Link Architect":"Full-site crawler and stored link graph.",
+          "SERP Intent Analyzer":"Live SERP data provider.",
+          "Schema Doctor":"Structured-data validator.",
+          "Local SEO Grid":"Local rank tracking provider.",
+          "SEO Recovery Assistant":"Historical analytics, Search Console and release timeline.",
+          "Competitor Change Radar":"Scheduled crawler and snapshot storage.",
+          "AI Content Optimizer":"Content brief and optional SERP provider.",
+          "SEO Forecast Studio":"Historical performance data.",
+          "Agency Command Center":"Client workspace and permissions."
+        } as Record<string,string>)[selectedSignature]}</p></CardContent></Card>}
       </section>
       <Card><CardHeader><CardTitle className="flex items-center gap-2"><FileDown className="h-5 w-5"/>Report sections included</CardTitle><p className="text-sm text-muted-foreground">These sections are visible here and are also listed in the downloadable PDF report.</p></CardHeader><CardContent><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[
