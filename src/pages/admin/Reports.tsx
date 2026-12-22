@@ -147,6 +147,17 @@ const Reports = () => {
         autoTable(doc, { startY: y + 8, head: [["Name", "Count"]], body: section.rows.length ? section.rows : [["No data", "0"]], margin: { left: margin, right: margin }, headStyles: { fillColor: [91, 63, 180] }, styles: { fontSize: 9 } });
         y = (doc as any).lastAutoTable.finalY + 20;
       });
+      const detailSections = [
+        { title: "Recent Blog Posts", head: ["Blog title", "Status", "Published date"], body: data.blogs.slice(0, 30).map(item => [item.title, item.published ? "Published" : "Draft", item.published_at ? new Date(item.published_at).toLocaleDateString() : "—"]) },
+        { title: "News Articles", head: ["Article title", "Category", "Published date"], body: data.news.slice(0, 30).map(item => [item.title, item.category || "—", item.published_at ? new Date(item.published_at).toLocaleDateString() : "—"]) },
+        { title: "Newsletter Subscribers", head: ["Email", "Source", "Subscribed date"], body: data.subscribers.slice(0, 50).map(item => [item.email, item.source || "—", new Date(item.created_at).toLocaleDateString()]) },
+        { title: "Tool Usage", head: ["Tool name", "Used at"], body: data.tools.slice(0, 50).map(item => [item.tool_name, new Date(item.created_at).toLocaleString()]) },
+      ];
+      detailSections.forEach(section => {
+        doc.addPage(); y = 55;
+        doc.setTextColor(25); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text(section.title, margin, y);
+        autoTable(doc, { startY: y + 10, head: [section.head], body: section.body.length ? section.body : [["No data", "—", "—"]], margin: { left: margin, right: margin }, headStyles: { fillColor: [37, 99, 235] }, styles: { fontSize: 8, cellPadding: 5 }, columnStyles: { 0: { cellWidth: 220 } } });
+      });
       const pages = doc.getNumberOfPages();
       for (let page = 1; page <= pages; page++) {
         doc.setPage(page); doc.setTextColor(120); doc.setFontSize(8);
