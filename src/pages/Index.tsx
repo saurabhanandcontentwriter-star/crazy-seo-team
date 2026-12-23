@@ -143,6 +143,34 @@ const Index = () => {
           </div>
         </section>
 
+        <section id="explore-seo-services" aria-labelledby="explore-seo-services-heading" className="relative py-20 px-4 bg-white">
+          <div className="container mx-auto max-w-7xl">
+            <div className="mx-auto max-w-3xl text-center mb-10">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary mb-3">Explore Our Services</p>
+              <h2 id="explore-seo-services-heading" className="text-3xl md:text-4xl font-black tracking-tight text-foreground">Specialist SEO and AI search services</h2>
+              <p className="mt-4 text-base leading-7 text-muted-foreground">Explore focused service pages for technical improvements, search visibility, content and authority building.</p>
+            </div>
+            <nav aria-label="SEO and digital marketing services" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Technical SEO", "/services/technical-seo", "Improve crawling, indexation, site architecture, structured data and Core Web Vitals."],
+                ["Local SEO", "/services/local-seo", "Strengthen local search presence, business information and location-focused visibility."],
+                ["Generative Engine Optimization (GEO)", "/services/geo-optimization", "Improve content clarity and entity context for generative and AI-powered search."],
+                ["Answer Engine Optimization (AEO)", "/services/aeo-optimization", "Structure useful answers and supporting information for answer-led search experiences."],
+                ["LLM SEO Optimization", "/services/llm-seo-optimization", "Make brand, service and expertise information easier for language models to interpret."],
+                ["Keyword Research", "/services/keyword-research", "Map search demand, keyword themes and intent to relevant pages and content."],
+                ["Link Building", "/services/link-building", "Build a relevant authority strategy supported by useful content and quality references."],
+                ["SEO Content Writing", "/services/seo-content-writing", "Create intent-led content with clear structure, topical depth and useful information."]
+              ].map(([label, href, description]) => (
+                <a key={href} href={href} className="rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-lg">
+                  <h3 className="text-lg font-bold text-foreground">{label}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+                  <span className="mt-4 inline-block text-sm font-bold text-primary">Explore service →</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </section>
+
         <AdvertisingCarousel />
         <ServicesPreview />
         <AboutSection />
