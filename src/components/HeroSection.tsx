@@ -79,15 +79,9 @@ const HeroSection = () => {
                 }
               `}</style>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.02] tracking-tight text-slate-900">
-                The AI SEO Platform for{" "}
-                <span
-                  key={activeSearch}
-                  className="inline-block bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600"
-                  style={{ animation: "heroSearchSlide 550ms cubic-bezier(.22,1,.36,1)" }}
-                >
-                  {searchPlatforms[activeSearch]}
-                </span>
+                AI SEO &amp; Digital Marketing Agency for Google and AI Search
               </h1>
+              <p className="mt-3 text-sm font-semibold text-blue-700">SEO, GEO, AEO and LLM optimization by Crazy SEO Team</p>
 
               <p className="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">
                 Rank higher across Google and every AI search engine with an all-in-one platform for
